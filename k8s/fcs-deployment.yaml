@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fcs-deployment
+  labels:
+    app: fcs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fcs
+  template:
+    metadata:
+      labels:
+        app: fcs
+    spec:
+      containers:
+        - name: fcs
+          image: payment-fraud-poc/fcs:latest
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+          readinessProbe:
+            exec:
+              command:
+                - cat
+                - /tmp/healthy
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            exec:
+              command:
+                - cat
+                - /tmp/healthy
+            initialDelaySeconds: 30
+            periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fcs-service
+spec:
+  selector:
+    app: fcs
+  ports:
+    - protocol: TCP
+      port: 9091
+      targetPort: 9091
+  type: ClusterIP

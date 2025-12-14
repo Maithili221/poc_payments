@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            elementFormDefault="qualified"
+            targetNamespace="http://www.bank.com/fraudcheck"
+            xmlns="http://www.bank.com/fraudcheck"
+            xmlns:tns="http://www.bank.com/fraudcheck">
+
+    <xsd:element name="FraudCheckResult" type="tns:FraudCheckResultType"/>
+
+    <xsd:complexType name="FraudCheckResultType">
+        <xsd:sequence>
+            <xsd:element name="TransactionId" type="xsd:string"/>
+            <xsd:element name="ApprovalStatus" type="xsd:string"/>
+            <xsd:element name="Message" type="xsd:string"/>
+            <xsd:element name="Timestamp" type="xsd:dateTime"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>

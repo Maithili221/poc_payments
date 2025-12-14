@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Payment",
+  "type": "object",
+  "properties": {
+    "transactionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "payerName": {
+      "type": "string"
+    },
+    "payerBank": {
+      "type": "string"
+    },
+    "payerCountryCode": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "payerAccount": {
+      "type": "string"
+    },
+    "payeeName": {
+      "type": "string"
+    },
+    "payeeBank": {
+      "type": "string"
+    },
+    "payeeCountryCode": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "payeeAccount": {
+      "type": "string"
+    },
+    "paymentInstruction": {
+      "type": "string"
+    },
+    "executionDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "amount": {
+      "type": "number",
+      "multipleOf": 0.01,
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "creationTimestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "transactionId",
+    "payerName",
+    "payerBank",
+    "payerCountryCode",
+    "payerAccount",
+    "payeeName",
+    "payeeBank",
+    "payeeCountryCode",
+    "payeeAccount",
+    "paymentInstruction",
+    "amount",
+    "currency",
+    "creationTimestamp"
+  ]
+}

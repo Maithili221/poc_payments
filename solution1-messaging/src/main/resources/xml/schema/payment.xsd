@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            elementFormDefault="qualified"
+            targetNamespace="http://www.bank.com/payment"
+            xmlns="http://www.bank.com/payment"
+            xmlns:tns="http://www.bank.com/payment">
+
+    <xsd:element name="Payment" type="tns:PaymentType"/>
+
+    <xsd:complexType name="PaymentType">
+        <xsd:sequence>
+            <xsd:element name="TransactionId" type="xsd:string"/>
+            <xsd:element name="PayerName" type="xsd:string"/>
+            <xsd:element name="PayerBank" type="xsd:string"/>
+            <xsd:element name="PayerCountryCode" type="xsd:string"/>
+            <xsd:element name="PayerAccount" type="xsd:string"/>
+            <xsd:element name="PayeeName" type="xsd:string"/>
+            <xsd:element name="PayeeBank" type="xsd:string"/>
+            <xsd:element name="PayeeCountryCode" type="xsd:string"/>
+            <xsd:element name="PayeeAccount" type="xsd:string"/>
+            <xsd:element name="PaymentInstruction" type="xsd:string"/>
+            <xsd:element name="ExecutionDate" type="xsd:date" minOccurs="0"/>
+            <xsd:element name="Amount" type="xsd:decimal"/>
+            <xsd:element name="Currency" type="xsd:string"/>
+            <xsd:element name="CreationTimestamp" type="xsd:dateTime"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>
